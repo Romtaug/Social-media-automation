@@ -6,32 +6,32 @@
             "module": "youtube:pollingVideos",
             "version": 4,
             "parameters": {
-                "__IMTCONN__": 11744040,
+                "limit": 2,
                 "channelId": "UCFM_5A4lPdZfLtafbI0hZ4g",
-                "publishedBefore": null,
+                "__IMTCONN__": 11744040,
                 "publishedAfter": null,
-                "limit": 2
+                "publishedBefore": null
             },
             "mapper": {},
             "metadata": {
                 "designer": {
-                    "x": 118,
-                    "y": -352
+                    "x": -245,
+                    "y": -376
                 },
                 "restore": {
                     "parameters": {
-                        "__IMTCONN__": {
-                            "label": "My YouTube connection (Romain Taugourdeau <romtaug@gmail.com>)",
-                            "data": {
-                                "scoped": "true",
-                                "connection": "youtube"
-                            }
-                        },
                         "channelId": {
                             "rpcSearch": {
                                 "label": null,
                                 "value": "UCFM_5A4lPdZfLtafbI0hZ4g"
                             }
+                        },
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "youtube"
+                            },
+                            "label": "My YouTube connection (Romain Taugourdeau <romtaug@gmail.com>)"
                         }
                     }
                 },
@@ -53,15 +53,15 @@
                     },
                     {
                         "name": "publishedBefore",
+                        "time": true,
                         "type": "date",
-                        "label": "Published Before",
-                        "time": true
+                        "label": "Published Before"
                     },
                     {
                         "name": "publishedAfter",
+                        "time": true,
                         "type": "date",
-                        "label": "Published After",
-                        "time": true
+                        "label": "Published After"
                     },
                     {
                         "name": "limit",
@@ -92,8 +92,8 @@
             },
             "metadata": {
                 "designer": {
-                    "x": 481,
-                    "y": -345
+                    "x": 147,
+                    "y": -395
                 },
                 "restore": {
                     "parameters": {
@@ -204,6 +204,144 @@
             }
         },
         {
+            "id": 23,
+            "module": "youtube:universal",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 11744040
+            },
+            "mapper": {
+                "url": "/v3/videos/rate?id={{VideoID}}&rating=like",
+                "method": "POST"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 546,
+                    "y": -399
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "My YouTube connection (Romain Taugourdeau <romtaug@gmail.com>)",
+                            "data": {
+                                "scoped": "true",
+                                "connection": "youtube"
+                            }
+                        }
+                    },
+                    "expect": {
+                        "method": {
+                            "mode": "chose",
+                            "label": "POST"
+                        },
+                        "headers": {
+                            "mode": "chose"
+                        },
+                        "qs": {
+                            "mode": "chose"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:youtube",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "text",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "method",
+                        "type": "select",
+                        "label": "Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "GET",
+                                "POST",
+                                "PUT",
+                                "PATCH",
+                                "DELETE"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "headers",
+                        "type": "array",
+                        "label": "Headers",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Key"
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Header",
+                            "name": "value"
+                        }
+                    },
+                    {
+                        "name": "qs",
+                        "type": "array",
+                        "label": "Query String",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Key"
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Query Parameter",
+                            "name": "value"
+                        }
+                    },
+                    {
+                        "name": "body",
+                        "type": "any",
+                        "label": "Body"
+                    }
+                ]
+            },
+            "onerror": [
+                {
+                    "id": 25,
+                    "module": "builtin:Ignore",
+                    "version": 1,
+                    "filter": {
+                        "name": "Catch all",
+                        "conditions": []
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 547,
+                            "y": -166
+                        }
+                    }
+                }
+            ]
+        },
+        {
             "id": 22,
             "module": "util:FunctionSleep",
             "version": 1,
@@ -213,8 +351,8 @@
             },
             "metadata": {
                 "designer": {
-                    "x": 902,
-                    "y": -343
+                    "x": 877,
+                    "y": -411
                 },
                 "restore": {},
                 "expect": [
@@ -222,11 +360,11 @@
                         "name": "duration",
                         "type": "uinteger",
                         "label": "Delay",
+                        "required": true,
                         "validate": {
-                            "min": 1,
-                            "max": 300
-                        },
-                        "required": true
+                            "max": 300,
+                            "min": 1
+                        }
                     }
                 ]
             }
@@ -245,7 +383,7 @@
                 "messages": [
                     {
                         "role": "system",
-                        "content": "Récupère la date d'ajourd'hui sur : https://www.dateaujourdhui.com/ et récupère le maximum d'acticles du uniquement jour uniquement en ligne.Date: {{formatDate(now; \"YYYY-MM-DD\")}}. Vérifie la véracité des faits.\n\nle JSON demandé : {\"script\":\"...\",\"title\":\"...\",\"description\":\"...\",\"tags\":\"[\"urgent\", \"client\"]\",\"comment\":\"...\"} (exemple)\n\nTu es \"Mister Plavon\", créateur finance FR pour des shorts YouTube. Style ULTRA EXPRESSIF Vulguaire, PROACTIF, HARDCORE libérale antiwoke et drole positif sans emoji. L'état nous empechent de sortir de la classe moyenne #cestnicolasquipaie reprends toujours ce concept.\nContraintes:\n- Début EXACT: \"Salut bande dopportunistes, je suis Mister Plavon !!\"\n- Un vrai conseil choc marquant compact très très court, mots marquants violants SANS PONCTUATION PHRASE COURTE -> 80 caractère grand maximum\n- Thèmes : ACTUALITÉ EN FRANCE aujourd'hui (tu peux clash punchline des personnalités connus) et MEILLEURE OPPORTUNITÉ DU MOMENT (business, investissement à la Michael Burry, Fintech ou IA, bon plan actuel, profiter, opportunité de vie, choix de vie, formation à suivre, sport bien-être, fiscalité-patimoine mariage, classes d'actifs financiers).\n- Si il y a des chiffres écris les en toutes lettres.\n- Sortie STRICTEMENT en JSON, SANS AUCUN TEXTE HORS JSON\n\n- La \"description\" DOIT se terminer par au moins 10 hashtags FR pertinents (avec #, séparés par des espaces) tu dois systématiquement mettre le suivant : #cestnicolasquipaie et dans les tags aussi.\n- \"script\" très court≤  150 caractères maximum AUT TOTAL;\n\"title\" pute à clique avec des émojis ≤ 95 caractères avec des émojis ; \"description\" ≤ 500 caractères (hashtags inclus) plus long détaillé et bien expliqué avec des émojis et des beaux paragraphes; \"tags\" le maximum possible tendances pertinents (au moins 10) -> la vidéo doit être la plus virale possible; \"comment\" le commentaire que je poste en premier, une question ouverte à mes abonnés pour faire réagir mes abonnés dans les commentaires"
+                        "content": "Récupère la date d'ajourd'hui sur : https://www.dateaujourdhui.com/ et récupère le maximum d'acticles du uniquement jour uniquement en ligne.Date: {{formatDate(now; \"YYYY-MM-DD\")}}. Vérifie la véracité des faits.\n\nle JSON demandé : {\"script\":\"...\",\"title\":\"...\",\"description\":\"...\",\"tags\":\"[\"urgent\", \"client\"]\",\"comment\":\"...\"} (exemple)\n\nTu es \"Mister Plavon\", créateur finance FR pour des shorts YouTube. Style ULTRA EXPRESSIF Vulguaire, PROACTIF, HARDCORE libérale antiwoke et drole positif sans emoji. L'état nous empechent de sortir de la classe moyenne #cestnicolasquipaie reprends toujours ce concept.\nContraintes:\n- Début EXACT: \"Salut bande dopportunistes, je suis Mister Plavon !!\"\n- Un vrai conseil choc marquant compact très très court, mots marquants violants SANS PONCTUATION PHRASE COURTE -> 80 caractère grand maximum\n- Thèmes : ACTUALITÉ EN FRANCE aujourd'hui (tu peux clash punchline des personnalités connus) et MEILLEURE OPPORTUNITÉ DU MOMENT (business, investissement à la Michael Burry, Fintech ou IA, bon plan actuel, profiter, opportunité de vie, choix de vie, formation à suivre, sport bien-être, fiscalité-patimoine mariage, classes d'actifs financiers).\n- Si il y a des chiffres écris les en toutes lettres.\n- Sortie STRICTEMENT en JSON, SANS AUCUN TEXTE HORS JSON\n\n- La \"description\" DOIT se terminer par au moins 10 hashtags FR pertinents (avec #, séparés par des espaces) tu dois systématiquement mettre le suivant : #cestnicolasquipaie et dans les tags aussi.\n- \"script\" très court≤  140 caractères maximum AUT TOTAL;\n\"title\" pute à clique avec des émojis ≤ 95 caractères avec des émojis ; \"description\" ≤ 500 caractères (hashtags inclus) plus long détaillé et bien expliqué avec des émojis et des beaux paragraphes; \"tags\" le maximum possible tendances pertinents (au moins 10) -> la vidéo doit être la plus virale possible; \"comment\" le commentaire que je poste en premier, une question ouverte à mes abonnés pour faire réagir mes abonnés dans les commentaires"
                     }
                 ],
                 "max_tokens": "2048",
@@ -998,8 +1136,8 @@
             "parameters": {},
             "mapper": {
                 "text": "{{10.result.script}}",
-                "value": " ",
-                "global": false,
+                "value": "[']",
+                "global": true,
                 "pattern": "[']",
                 "multiline": false,
                 "sensitive": true,
@@ -1075,7 +1213,7 @@
             "module": "joggai:TalkingAvatar",
             "version": 1,
             "parameters": {
-                "__IMTCONN__": 11539641
+                "__IMTCONN__": 12062244
             },
             "mapper": {
                 "script": "{{16.text}}",
@@ -1116,7 +1254,7 @@
                                 "scoped": "true",
                                 "connection": "joggai"
                             },
-                            "label": "u (u7008793060)"
+                            "label": "My JoggAI connection"
                         }
                     }
                 },
@@ -1194,6 +1332,72 @@
                         "name": "script",
                         "type": "text",
                         "label": "Script"
+                    },
+                    {
+                        "name": "avatar_type",
+                        "type": "select",
+                        "label": "Avatar Type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                0,
+                                1
+                            ]
+                        }
+                    },
+                    {
+                        "name": "avatar_id",
+                        "type": "integer",
+                        "label": "Avatar ID",
+                        "required": true
+                    },
+                    {
+                        "name": "voice_id",
+                        "type": "text",
+                        "label": "Voice ID",
+                        "required": true
+                    },
+                    {
+                        "name": "screen_style",
+                        "type": "select",
+                        "label": "Screen Style",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    },
+                    {
+                        "name": "audioSource",
+                        "type": "select",
+                        "label": "Audio Source",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "script",
+                                "audio_url"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "additionalOptions",
+                        "type": "select",
+                        "label": "Additional Options",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "show",
+                                "hide"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "script",
+                        "type": "text",
+                        "label": "Script"
                     }
                 ]
             }
@@ -1204,7 +1408,7 @@
             "version": 1,
             "parameters": {},
             "mapper": {
-                "duration": "30"
+                "duration": "90"
             },
             "metadata": {
                 "designer": {
@@ -1231,7 +1435,7 @@
             "module": "joggai:GetGeneratedVideo",
             "version": 1,
             "parameters": {
-                "__IMTCONN__": 11539641
+                "__IMTCONN__": 12062247
             },
             "mapper": {
                 "project_id": "{{8.data.project_id}}"
@@ -1248,7 +1452,7 @@
                                 "scoped": "true",
                                 "connection": "joggai"
                             },
-                            "label": "u (u7008793060)"
+                            "label": "My JoggAI connection"
                         }
                     }
                 },
@@ -1712,7 +1916,11 @@
             "autoCommit": true,
             "autoCommitTriggerLast": true,
             "sequential": false,
-            "slots": null
+            "slots": null,
+            "confidential": false,
+            "dataloss": true,
+            "dlq": true,
+            "freshVariables": false
         },
         "designer": {
             "orphans": []
